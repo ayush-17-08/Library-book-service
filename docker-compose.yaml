@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+
+  # =========================
+  # MySQL for Book Service
+  # =========================
+  mysql_books:
+    image: mysql:8.0
+    container_name: mysql_books
+    environment:
+      MYSQL_ROOT_PASSWORD: kv3@delhi
+      MYSQL_DATABASE: library_books_db
+      MYSQL_USER: library
+      MYSQL_PASSWORD: password
+    ports:
+      - "3307:3306"   # <-- changed host port
+    volumes:
+      - mysql_books_data:/var/lib/mysql
+    networks:
+      - library_net
+
+  # =========================
+  # MySQL for Auth Service
+  # =========================
+  mysql_auth:
+    image: mysql:8.0
+    container_name: mysql_auth
+    environment:
+      MYSQL_ROOT_PASSWORD: kv3@delhi
+      MYSQL_DATABASE: library_auth_db
+      MYSQL_USER: library
+      MYSQL_PASSWORD: password
+    ports:
+      - "3308:3306"   # <-- new port
+    volumes:
+      - mysql_auth_data:/var/lib/mysql
+    networks:
+      - library_net
+
+volumes:
+  mysql_books_data:
+  mysql_auth_data:
+
+networks:
+  library_net:
+    driver: bridge
