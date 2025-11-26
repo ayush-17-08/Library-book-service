@@ -24,7 +24,7 @@ public class BookController {
         return ResponseEntity.status(HttpStatus.OK).body("Live");
     }
 
-    @PostMapping("/createBook")
+    @PostMapping("/create")
     ResponseEntity<?> create(@RequestBody BookRequestDTO book){
         BookRequestDTO bookRequestDTO = bookService.create(book);
 
@@ -45,7 +45,7 @@ public class BookController {
         return ResponseEntity.status(HttpStatus.OK).body(bookDTO);
     }
     @GetMapping("/get/{id}")
-    ResponseEntity<?> getBookByName(@PathVariable Long id){
+    ResponseEntity<?> get(@PathVariable Long id){
         BookResponseDTO dto = bookService.getBookById(id);
 
         if(dto == null) {
@@ -53,5 +53,4 @@ public class BookController {
         }
         return ResponseEntity.status(HttpStatus.OK).body(dto);
     }
-
 }
